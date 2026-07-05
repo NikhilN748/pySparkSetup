@@ -1,0 +1,9 @@
+# IDE / tool state (machine-local, auto-generated)
+.idea/
+.serena/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
