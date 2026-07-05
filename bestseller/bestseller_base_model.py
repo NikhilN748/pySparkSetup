@@ -2,12 +2,12 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from pyspark.sql import SparkSession, DataFrame
-from pyspark.sql.functions import lit, col, desc, collect_list,struct
+from pyspark.sql.functions import lit, col, desc, collect_list, struct
 
 from bestseller.config.config_bs_reader import ConfigBestSeller
 
 @dataclass
-class BestSellerBaseModel(A8C):
+class BestSellerBaseModel(ABC):
     """common config reader"""
     spark: SparkSession
     tenant: str
@@ -17,6 +17,6 @@ class BestSellerBaseModel(A8C):
         """builds"""
         pass
     @abstractmethod
-    def post_processing(self, df: DataFrame, config: ConfigßestSeller) -> DataFrame:
+    def post_processing(self, df: DataFrame, config: ConfigBestSeller) -> DataFrame:
         """post processing"""
         pass

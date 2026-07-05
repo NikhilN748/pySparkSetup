@@ -194,7 +194,7 @@ if state["status"] == "ended" and not st.session_state.get("lc_reviewing"):
 # Header row
 h1, h2, h3, h4, h5 = st.columns([3, 1, 1, 1, 1])
 with h1:
-    st.title(f"♣ Least Count")
+    st.title("♣ Least Count")
     leaders = [p for p in state["players"] if standings[p["id"]]["isLeader"]]
     if leaders:
         st.caption(" · ".join(f"🏆 {p['name']} · {standings[p['id']]['total']}"

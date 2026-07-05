@@ -11,7 +11,7 @@ from registry import game_meta
 from ui_common import (HOUSE_RULE_PRESETS, TEMPLATES,
                        commit_game_state, export_menu, inject_theme,
                        load_game_state, load_settings, player_card,
-                       render_cards_row, save_settings, setup_flow)
+                       save_settings, setup_flow)
 
 META = game_meta("spades")
 KEY = storage.KEY_SPADES

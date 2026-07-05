@@ -6,7 +6,7 @@ Run with:  streamlit run scoreboards/Home.py
 import streamlit as st
 
 from registry import GAMES
-from ui_common import BRASS, IVORY, PANEL, inject_theme
+from ui_common import IVORY, PANEL, inject_theme
 
 st.set_page_config(page_title="Card Game Scoreboards", page_icon="🃏", layout="wide")
 inject_theme()

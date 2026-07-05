@@ -23,13 +23,6 @@ EMERALD = "#27C26A"
 AMBER = "#E8A13A"
 RED = "#D23B3B"
 
-SWATCHES = {
-    "green": ["#27C26A", "#3DDC97", "#7BC950", "#1F9D55", "#9CE37D"],
-    "red": ["#D23B3B", "#E85D5D", "#B91C1C", "#F97066", "#8F1D1D"],
-    "dark": ["#0C0A08", "#2D2A26", "#4A4440", "#1F2933", "#3E2723"],
-    "brass": ["#C9A24B", "#E0B85C", "#A9853A", "#F0CE73", "#8C6D2F"],
-}
-
 DEFAULT_SETTINGS = {
     "leastCount": {
         "template": "parlor",
