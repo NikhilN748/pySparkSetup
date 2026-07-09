@@ -2,13 +2,22 @@
 
 The original app mirrors state into the browser's localStorage; a Streamlit
 server has no localStorage, so state is mirrored into small JSON files next to
-the app instead. All storage errors are swallowed — if the disk is unavailable,
-play continues in memory for the session.
+the app instead. Storage errors never interrupt play — if the disk is
+unavailable, the game continues in memory for the session — but they are
+logged so persistent problems are diagnosable.
+
+Note: these files are shared by every browser session connected to this
+server. That matches the intended setup (one phone drives the score, the TV
+mirrors it); a second device opening the same game page will read and write
+the same state.
 """
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / ".data"
 
@@ -25,16 +34,25 @@ def _path(key: str) -> Path:
 def load(key: str, default=None):
     try:
         return json.loads(_path(key).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
     except (OSError, ValueError):
+        logger.warning("Could not load state for %r; using default", key, exc_info=True)
         return default
 
 
 def save(key: str, value) -> None:
+    """Write via a temp file + atomic replace so a crash mid-write can never
+    leave a truncated (unreadable) state file behind."""
     try:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
-        _path(key).write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        path = _path(key)
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(path)
     except OSError:
-        pass
+        logger.warning("Could not persist state for %r; continuing in memory", key,
+                       exc_info=True)
 
 
 def merge_over(default: dict, stored) -> dict:

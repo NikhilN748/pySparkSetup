@@ -32,6 +32,7 @@ eliminations and winners are always recomputed from the saved rounds, never
 stored — with a pytest suite covering FEATURE.md §18:
 
 ```bash
+pip install -r requirements-dev.txt
 python -m pytest tests
 ```
 
@@ -48,7 +49,7 @@ pages/
 lib/
   cards.py seating.py least_count.py spades.py
   history.py export_game.py import_game.py storage.py
-tests/               # 56 unit tests over the pure logic
+tests/               # unit tests over the pure logic + AppTest smoke tests
 .data/               # JSON persistence (gitignored), the localStorage analog
 ```
 

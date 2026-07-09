@@ -1,13 +1,12 @@
 """Table history & stats (FEATURE.md §11): hall of fame + recent games."""
 from datetime import datetime
 
+import lib.history as hist
 import pandas as pd
 import streamlit as st
-
-import lib.history as hist
 from lib import storage
 from registry import GAMES
-from ui_common import inject_theme
+from ui_common import esc, inject_theme
 
 st.set_page_config(page_title="Table history", page_icon="📜", layout="wide")
 inject_theme()
@@ -58,8 +57,8 @@ with right:
             when = e["endedAt"]
         winners = {w.lower() for w in e["winnerNames"]}
         players = " · ".join(
-            (f"🏆 {p['name']} {p['total']}" if p["name"].lower() in winners
-             else f"{p['name']} {p['total']}")
+            (f"🏆 {esc(p['name'])} {p['total']}" if p["name"].lower() in winners
+             else f"{esc(p['name'])} {p['total']}")
             for p in e["players"])
         st.markdown(
             f"**{game_names.get(e['gameId'], e['gameId'])}** — {when} · "

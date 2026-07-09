@@ -6,14 +6,13 @@ their main play/stats views, as they would mid-session.
 """
 from pathlib import Path
 
-import pytest
-from streamlit.testing.v1 import AppTest
-
 import lib.history as hist
 import lib.least_count as lc
 import lib.spades as sp
+import pytest
 from lib import storage
 from lib.cards import seat_by_entry_order
+from streamlit.testing.v1 import AppTest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -43,7 +42,7 @@ def test_least_count_setup_screen_then_start():
 
 def test_least_count_play_screen_with_rounds():
     state = lc.init(seat_by_entry_order(["Ana", "Bob", "Cal"]))
-    lc.add_round(state, {p["id"]: v for p, v in zip(state["players"], [0, 5, 9])},
+    lc.add_round(state, {p["id"]: v for p, v in zip(state["players"], [0, 5, 9], strict=True)},
                  state["players"][0]["id"])
     storage.save(storage.KEY_LEAST_COUNT, state)
     at = run_page("pages/1_Least_Count.py")
@@ -56,7 +55,7 @@ def test_least_count_play_screen_with_rounds():
 
 def test_least_count_winner_scene():
     state = lc.init(seat_by_entry_order(["Ana", "Bob"]))
-    lc.add_round(state, {p["id"]: v for p, v in zip(state["players"], [0, 9])})
+    lc.add_round(state, {p["id"]: v for p, v in zip(state["players"], [0, 9], strict=True)})
     lc.end_game(state)
     storage.save(storage.KEY_LEAST_COUNT, state)
     at = run_page("pages/1_Least_Count.py")

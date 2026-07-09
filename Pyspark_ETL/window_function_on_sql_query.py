@@ -1,6 +1,7 @@
+import os
+
 import pandas as pd
 from sqlalchemy import create_engine, text
-import pymysql  # or psycopg2 for PostgreSQL
 
 class NthHighestSalary:
     def __init__(self, connection_string):
@@ -73,8 +74,11 @@ class NthHighestSalary:
 
 # Usage example
 def main():
-    # Database connection
-    connection_string = 'mysql+pymysql://root:password@localhost:3306/company_db'
+    # Database connection — credentials from the environment, never hardcoded.
+    user = os.environ.get("MYSQL_USER", "root")
+    password = os.environ["MYSQL_PASSWORD"]
+    host = os.environ.get("MYSQL_HOST", "localhost:3306")
+    connection_string = f"mysql+pymysql://{user}:{password}@{host}/company_db"
     salary_tool = NthHighestSalary(connection_string)
 
     # Get user input
@@ -111,14 +115,14 @@ def main():
             print(results[['name', 'department_name', 'salary', 'Designation', 'salary_rank']].to_string(index=False))
 
             # Summary statistics
-            print(f"\n📊 Summary:")
+            print("\n📊 Summary:")
             print(f"   Total employees found: {len(results)}")
             print(f"   Average salary: ${results['salary'].mean():,.2f}")
             print(f"   Salary range: ${results['salary'].min():,.2f} - ${results['salary'].max():,.2f}")
 
             # Group by department
             if not filter_dept:
-                print(f"\n📈 By Department:")
+                print("\n📈 By Department:")
                 dept_summary = results.groupby('department_name').agg({
                     'name': 'count',
                     'salary': ['mean', 'min', 'max']

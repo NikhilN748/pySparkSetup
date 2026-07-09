@@ -1,6 +1,10 @@
 # IDE / tool state (machine-local, auto-generated)
 .idea/
 .serena/
+.openai-docs-cache/
+.test-tmp/
+.uv-cache/
+.ruff_cache/
 
 # Python
 __pycache__/

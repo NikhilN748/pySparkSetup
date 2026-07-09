@@ -1,7 +1,26 @@
 from pyspark.sql import Window
-from pyspark.sql.functions import *
-from pyspark.sql.functions import col, sum
-from pyspark.sql.types import StructField, IntegerType
+from pyspark.sql.functions import (
+    avg,
+    col,
+    concat_ws,
+    count,
+    desc,
+    expr,
+    lit,
+    max,
+    min,
+    rank,
+    round,
+    row_number,
+    split,
+    sum,
+    to_date,
+    to_timestamp,
+    unix_timestamp,
+    when,
+    year,
+)
+from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
 
 # 1. Grouping and Aggregation
@@ -438,6 +457,12 @@ def process_employee_data(spark):
             (103, "Suresh", 35, 50000, "Finance", "Chennai, Tamil Nadu"),
             (104, "Anjali", 25, 80000, "IT", "Pune, Maharashtra"),
             (105, "Arjun", 40, 90000, "Management", "Hyderabad, Telangana")]
+
+    return (spark.createDataFrame(data, schema)
+            .filter((col("Department") == "IT") & (col("Salary") > 70000))
+            .withColumn("City", split(col("Address"), ",\\s*").getItem(0))
+            .withColumn("State", split(col("Address"), ",\\s*").getItem(1))
+            .drop("Address"))
 
 
 # 𝐐𝐮𝐞𝐬𝐭𝐢𝐨𝐧

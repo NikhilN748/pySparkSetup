@@ -1,17 +1,25 @@
 """Spades — 13-round bid/trick scoreboard; highest total wins (FEATURE.md §7)."""
-import pandas as pd
-import streamlit as st
-
 import lib.export_game as ex
 import lib.history as hist
 import lib.import_game as im
 import lib.spades as sp
+import pandas as pd
+import streamlit as st
 from lib import seating, storage
 from registry import game_meta
-from ui_common import (HOUSE_RULE_PRESETS, TEMPLATES,
-                       commit_game_state, export_menu, inject_theme,
-                       load_game_state, load_settings, player_card,
-                       save_settings, setup_flow)
+from ui_common import (
+    HOUSE_RULE_PRESETS,
+    TEMPLATES,
+    commit_game_state,
+    esc,
+    export_menu,
+    inject_theme,
+    load_game_state,
+    load_settings,
+    player_card,
+    save_settings,
+    setup_flow,
+)
 
 META = game_meta("spades")
 KEY = storage.KEY_SPADES
@@ -68,15 +76,16 @@ def winner_scene():
     winners = sp.compute_winner_ids(state)
     names = [p["name"] for p in state["players"] if p["id"] in winners]
     total = totals[winners[0]]["total"] if winners else 0
-    headline = (f"{names[0]} holds the table" if len(names) == 1
-                else f"{' & '.join(names)} share the table")
+    safe = [esc(n) for n in names]
+    headline = (f"{safe[0]} holds the table" if len(safe) == 1
+                else f"{' & '.join(safe)} share the table")
     st.markdown(
         f"""<div style="text-align:center;padding:2rem 0;">
           <div class="cgs-kicker">Hand over</div>
           <div style="font-size:3rem;">🏆</div>
           <h1 style="background:linear-gradient(90deg,{cfg['colors']['leader']},#F2EAD6,{cfg['colors']['leader']});
               -webkit-background-clip:text;background-clip:text;color:transparent;">{headline}</h1>
-          <div class="cgs-kicker">{' & '.join(names)} · {total}</div>
+          <div class="cgs-kicker">{' & '.join(safe)} · {total}</div>
         </div>""",
         unsafe_allow_html=True)
     c1, c2, _ = st.columns([1, 1, 2])
@@ -154,7 +163,7 @@ if h5.button("Reset", help="Abandon this game and return to setup", width="stret
 # Player cards + inline bid/won steppers
 seated = seating.by_seat(state["players"])
 card_cols = st.columns(len(seated))
-for col, p in zip(card_cols, seated):
+for col, p in zip(card_cols, seated, strict=True):
     pid = p["id"]
     t = totals[pid]
     accent = cfg["colors"]["leader"] if pid in leaders else None

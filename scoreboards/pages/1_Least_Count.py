@@ -1,17 +1,26 @@
 """Least Count — lowest total wins; players are eliminated over a cap (FEATURE.md §6)."""
-import pandas as pd
-import streamlit as st
-
 import lib.export_game as ex
 import lib.history as hist
 import lib.import_game as im
 import lib.least_count as lc
+import pandas as pd
+import streamlit as st
 from lib import seating, storage
 from registry import game_meta
-from ui_common import (HOUSE_RULE_PRESETS, TEMPLATES,
-                       commit_game_state, export_menu, inject_theme,
-                       load_game_state, load_settings, player_card,
-                       render_cards_row, save_settings, setup_flow)
+from ui_common import (
+    HOUSE_RULE_PRESETS,
+    TEMPLATES,
+    commit_game_state,
+    esc,
+    export_menu,
+    inject_theme,
+    load_game_state,
+    load_settings,
+    player_card,
+    render_cards_row,
+    save_settings,
+    setup_flow,
+)
 
 META = game_meta("least-count")
 KEY = storage.KEY_LEAST_COUNT
@@ -140,15 +149,16 @@ def winner_scene():
     st_map = lc.standings(state)
     names = [n for n in (names_by_id()[w] for w in winners)]
     total = st_map[winners[0]]["total"] if winners else 0
-    headline = (f"{names[0]} holds the table" if len(names) == 1
-                else f"{' & '.join(names)} share the table")
+    safe = [esc(n) for n in names]
+    headline = (f"{safe[0]} holds the table" if len(safe) == 1
+                else f"{' & '.join(safe)} share the table")
     st.markdown(
         f"""<div style="text-align:center;padding:2rem 0;">
           <div class="cgs-kicker">Hand over</div>
           <div style="font-size:3rem;">🏆</div>
           <h1 style="background:linear-gradient(90deg,{cfg['colors']['low']},#F2EAD6,{cfg['colors']['low']});
               -webkit-background-clip:text;background-clip:text;color:transparent;">{headline}</h1>
-          <div class="cgs-kicker">{' & '.join(names)} · {total}</div>
+          <div class="cgs-kicker">{' & '.join(safe)} · {total}</div>
         </div>""",
         unsafe_allow_html=True)
     c1, c2, _ = st.columns([1, 1, 2])
@@ -282,7 +292,7 @@ if playing:
     still_in = len(lc.active_players(state))
     starter = order[0]["name"] if order else "—"
     st.markdown(
-        f'<div class="cgs-kicker">Round {len(state["rounds"]) + 1} starts with {starter} · '
+        f'<div class="cgs-kicker">Round {len(state["rounds"]) + 1} starts with {esc(starter)} · '
         f'Out at {state["eliminationCap"] + 1}+ · last player in wins · {still_in} still in</div>',
         unsafe_allow_html=True)
 elif st.session_state.get("lc_reviewing"):

@@ -31,10 +31,11 @@ streamlit run Home.py
 ```
 
 **Test it** — all scoring logic lives in pure, unit-tested modules
-(63 tests, including Streamlit AppTest smoke tests):
+(including Streamlit AppTest smoke tests):
 
 ```bash
 cd scoreboards
+pip install -r requirements-dev.txt
 python -m pytest tests
 ```
 
@@ -52,6 +53,20 @@ See [`scoreboards/README.md`](scoreboards/README.md) for architecture notes.
 
 ## Requirements
 
-- Python 3.10+ (developed on 3.14)
+- Python 3.13+ (developed on 3.14)
 - Streamlit + pandas for the scoreboards app (`scoreboards/requirements.txt`)
 - PySpark for the ETL scripts and notebooks
+
+## Workspace checks
+
+From the repository root:
+
+```bash
+uv sync --dev
+uv run ruff check .
+uv run pytest
+```
+
+The `bestseller/` directory is design-pattern reference material. It depends on
+packages from its original project and is not part of this workspace's runnable
+or tested surface.

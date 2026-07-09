@@ -1,0 +1,49 @@
+# Workspace project for `uv run` / `uv sync`. It is not an installable
+# package (tool.uv.package = false) — the [project] table exists so uv knows
+# which dependencies to put in .venv.
+#
+# scoreboards/requirements*.txt mirror the app's subset for plain-pip users
+# and CI; keep them in sync when changing dependencies here.
+
+[project]
+name = "pysparksetup"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    # PySpark practice (pyspark 4.x: needs Python 3.13+ compatible, Java 17+)
+    "pyspark>=4.0",
+    "sqlalchemy>=2.0",
+    "pymysql>=1.1",
+    # Card Game Scoreboards app
+    "streamlit>=1.40,<2",
+    "pandas>=2.0,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+# Practice/notebook code is exercised loosely; lint the maintained app strictly.
+extend-exclude = ["Jupyter_Notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = [
+    "E501", # long lines in HTML/CSS template strings
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Practice scripts keep their exploratory style.
+"Pyspark_ETL/*" = ["I", "B", "E", "W"]
+"bestseller/*" = ["I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["scoreboards/tests", "Pyspark_ETL/tests"]

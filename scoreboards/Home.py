@@ -4,7 +4,6 @@ Home page: registry-driven game picker (FEATURE.md §12).
 Run with:  streamlit run scoreboards/Home.py
 """
 import streamlit as st
-
 from registry import GAMES
 from ui_common import IVORY, PANEL, inject_theme
 
@@ -16,7 +15,7 @@ st.title("Card Game Scoreboards")
 st.markdown("Pick a game. The TV keeps score.")
 
 cols = st.columns(len(GAMES))
-for col, game in zip(cols, GAMES):
+for col, game in zip(cols, GAMES, strict=True):
     if not game["available"]:
         continue
     with col:

@@ -6,9 +6,9 @@ warm espresso felt, ivory playing cards, brass chrome, Space Mono numerals.
 from __future__ import annotations
 
 import copy
+import html
 
 import streamlit as st
-
 from lib import storage
 from lib.cards import seat_by_entry_order
 
@@ -146,10 +146,18 @@ def commit_game_state(storage_key: str, state: dict) -> None:
 
 # -------------------------------------------------------------- components
 
+def esc(text) -> str:
+    """Escape user-supplied text (player names come from free input and from
+    imported backups) before it is interpolated into unsafe_allow_html HTML."""
+    return html.escape(str(text), quote=True)
+
+
 def player_card(seat: int, name: str, total, pill_text: str, accent: str | None,
                 template: str, *, out: bool = False, stat_line: str = "",
                 pill_fg: str = INK) -> str:
     """One standing playing card (FEATURE.md §9), as an HTML snippet."""
+    name, pill_text, stat_line = esc(name), esc(pill_text), esc(stat_line)
+    total = esc(total)
     if out and template != "minimal":
         return f"""
         <div class="cgs-card" style="background:repeating-linear-gradient(45deg,#7a1020,#7a1020 6px,#5c0b16 6px,#5c0b16 12px);color:{IVORY};">
@@ -270,6 +278,11 @@ def export_menu(game_id: str, state: dict, csv_text: str | None,
                 "application/json", disabled=not has_rounds, width="stretch",
                 help="Full game — keep or re-import later",
             )
+        # Import flow: the uploader keeps its file across reruns, so
+        # `imported_{game_id}` remembers the file_id that was already applied —
+        # otherwise every rerun would re-import (and clobber) the fresh state.
+        # When a live game exists, the import waits for the confirm button;
+        # each click of that button re-runs this block with ok=True once.
         uploaded = st.file_uploader("Import backup…", type=["json"],
                                     key=f"import_{game_id}")
         if uploaded is not None:

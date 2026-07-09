@@ -2,7 +2,6 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
 from pyspark.sql import SparkSession, DataFrame
-from pyspark.sql.functions import lit, col, desc, collect_list, struct
 
 from bestseller.config.config_bs_reader import ConfigBestSeller
 

@@ -1,15 +1,11 @@
-import os
 from dataclasses import dataclass
-from datetime import datetime
 from pyspark.sql import SparkSession, DataFrame
-from pyspark.sql.functions import *
-from common.data_util.data_writer import Datawriter
-from common.db.cosmos.cosmos_util import CosmosUtil
+from pyspark.sql.functions import collect_list, col, concat, countDistinct, desc, lit, struct
 from common.util.dataframe_util import DFFilter
 from common.util.strategy_util import StrategyUtil
 from common.util.tenant_util import TENANT
 from bestseller.bestseller_base_model import BestSellerBaseModel
-from bestseller.config.config_bs_reader import ConfigBestSeller, BEST_SELLER_TYPE
+from bestseller.config.config_bs_reader import ConfigBestSeller
 
 
 @dataclass

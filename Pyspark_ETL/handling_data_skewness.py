@@ -1,4 +1,4 @@
-from pyspark.sql.functions import col,concat_ws,lit,rand,floor
+from pyspark.sql.functions import col, concat_ws, floor, rand
 
 def HandlingDataSkewness(spark):
     sales_data = [
